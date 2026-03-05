@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Heartely — A trust-first relationship platform where connections grow through intention, respect, and emotional understanding."/>
+<title>Heartely — People Are Not Profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --deep:    #0a0812;
+  --plum:    #180f28;
+  --violet:  #261540;
+  --mid:     #3d2460;
+  --lav:     #9b87b8;
+  --blush:   #e8dff5;
+  --cream:   #faf6f0;
+  --warm:    #f3ebe0;
+  --gold:    #c8a055;
+  --gold2:   #e4be7a;
+  --muted:   #6e6280;
+  --white:   #fefcf9;
+  --success: #6dbf8a;
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--deep); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--plum); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+#navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: 24px 72px; transition: padding 0.4s, background 0.5s, box-shadow 0.5s; }
+#navbar.solid { padding: 16px 72px; background: rgba(254,252,249,0.95); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 1px 0 rgba(155,135,184,0.12), 0 4px 24px rgba(10,8,18,0.06); }
+.nb-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; letter-spacing: 0.05em; color: var(--blush); transition: color 0.4s; }
+#navbar.solid .nb-logo { color: var(--plum); }
+.nb-logo span { color: var(--gold); }
+.nb-links { display: flex; align-items: center; gap: 36px; }
+.nb-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,223,245,0.6); transition: color 0.3s; position: relative; }
+.nb-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 100%; height: 1px; background: var(--gold); transition: right 0.3s ease; }
+.nb-links a:hover::after { right: 0; }
+#navbar.solid .nb-links a { color: var(--muted); }
+.nb-links a:hover { color: var(--gold) !important; }
+.nb-btn { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep); background: var(--gold); border: none; padding: 12px 28px; border-radius: 50px; box-shadow: 0 6px 24px rgba(200,160,85,0.4); transition: all 0.3s; }
+.nb-btn:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(200,160,85,0.5); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--blush); transition: all 0.3s; }
+#navbar.solid .hamburger span { background: var(--plum); }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+#mobile-menu { position: fixed; inset: 0; z-index: 400; background: var(--plum); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+#mobile-menu.open { opacity: 1; pointer-events: all; }
+#mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--blush); letter-spacing: 0.04em; transition: color 0.3s; }
+#mobile-menu a:hover { color: var(--gold); }
+#mobile-menu .mm-close { position: absolute; top: 28px; right: 72px; font-size: 28px; color: var(--lav); background: none; border: none; transition: color 0.3s; }
+#mobile-menu .mm-close:hover { color: var(--gold); }
+#hero { min-height: 100vh; background: var(--plum); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 160px 32px 120px; position: relative; overflow: hidden; }
+#hero-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-glow { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 90% 65% at 50% 0%, rgba(200,160,85,0.14) 0%, transparent 65%), radial-gradient(ellipse 60% 80% at 5% 100%, rgba(155,135,184,0.1) 0%, transparent 55%), radial-gradient(ellipse 50% 55% at 95% 55%, rgba(38,21,64,0.8) 0%, transparent 55%); }
+.orbit { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.o1 { width: 700px; height: 700px; border: 1px solid rgba(200,160,85,0.07); animation: spinRing 80s linear infinite; }
+.o2 { width: 520px; height: 520px; border: 1px solid rgba(155,135,184,0.07); animation: spinRing 55s linear infinite reverse; }
+.o3 { width: 340px; height: 340px; border: 1px solid rgba(200,160,85,0.06); animation: spinRing 35s linear infinite; }
+.o1::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); top: 0; left: 50%; transform: translateX(-50%) translateY(-3px); box-shadow: 0 0 12px 3px rgba(200,160,85,0.6); }
+.hero-eyebrow { position: relative; z-index: 1; font-size: 10px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 14px; margin-bottom: 36px; opacity: 0; animation: fadeUp 1s 0.4s ease forwards; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.hero-eyebrow::after { transform: scaleX(-1); }
+.hero-h1 { position: relative; z-index: 1; font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 7vw, 96px); font-weight: 300; line-height: 1.05; color: var(--blush); max-width: 900px; opacity: 0; animation: fadeUp 1s 0.55s ease forwards; }
+.hero-h1 em { font-style: italic; color: var(--gold); }
+.hero-h1 .line2 { display: block; }
+.hero-desc { position: relative; z-index: 1; margin-top: 28px; font-size: 17px; font-weight: 300; line-height: 1.85; color: rgba(232,223,245,0.6); max-width: 540px; opacity: 0; animation: fadeUp 1s 0.7s ease forwards; }
+.hero-tags { position: relative; z-index: 1; margin-top: 32px; display: flex; flex-direction: column; gap: 6px; align-items: center; opacity: 0; animation: fadeUp 1s 0.85s ease forwards; }
+.hero-tags span { font-size: 13px; font-weight: 400; letter-spacing: 0.06em; color: rgba(200,160,85,0.45); }
+.hero-actions { position: relative; z-index: 1; margin-top: 56px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 1s 1s ease forwards; }
+.btn-gold { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep); background: var(--gold); border: none; padding: 16px 40px; border-radius: 50px; box-shadow: 0 10px 40px rgba(200,160,85,0.45); transition: all 0.3s; }
+.btn-gold:hover { background: var(--gold2); transform: translateY(-3px); box-shadow: 0 18px 50px rgba(200,160,85,0.55); }
+.btn-gold svg { transition: transform 0.3s; }
+.btn-gold:hover svg { transform: translateX(4px); }
+.btn-outline { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(232,223,245,0.7); background: transparent; border: 1px solid rgba(232,223,245,0.2); padding: 16px 36px; border-radius: 50px; transition: all 0.3s; }
+.btn-outline:hover { color: var(--blush); border-color: rgba(232,223,245,0.5); background: rgba(232,223,245,0.05); }
+.hero-scroll-cue { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeIn 1s 1.4s ease forwards; }
+.hero-scroll-cue span { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(200,160,85,0.35); }
+.scroll-bar { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(200,160,85,0.6), transparent); animation: scrollBounce 2.2s ease-in-out infinite; }
+.ticker { background: var(--gold); overflow: hidden; padding: 14px 0; white-space: nowrap; }
+.ticker-track { display: inline-flex; align-items: center; animation: ticker 30s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-item { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(10,8,18,0.42); margin: 0 28px; }
+.ticker-dot { color: rgba(10,8,18,0.22); margin: 0 6px; }
+.section { padding: 120px 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 72px; }
+.eyebrow { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.2vw, 60px); font-weight: 300; line-height: 1.12; color: var(--violet); }
+.heading em { font-style: italic; color: var(--gold); }
+.heading.on-dark { color: var(--blush); }
+.body { font-size: 16px; font-weight: 300; line-height: 1.95; color: var(--muted); }
+.body + .body { margin-top: 16px; }
+#direction { background: var(--cream); }
+.dir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+.pillar-list { margin-top: 40px; border-left: 2px solid rgba(200,160,85,0.2); }
+.pillar-item { padding: 18px 26px; border-bottom: 1px solid rgba(200,160,85,0.1); transition: background 0.3s, padding-left 0.3s; }
+.pillar-item:last-child { border-bottom: none; }
+.pillar-item:hover { background: rgba(200,160,85,0.04); padding-left: 34px; }
+.pillar-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--violet); margin-bottom: 6px; }
+.pillar-item p { font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+.dir-cards { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+.dir-card { background: var(--white); border-radius: 18px; padding: 32px 36px; border: 1px solid rgba(155,135,184,0.15); box-shadow: 0 2px 20px rgba(10,8,18,0.04); transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s; position: relative; overflow: hidden; }
+.dir-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.35s; }
+.dir-card:hover { transform: translateX(6px); box-shadow: 0 8px 40px rgba(10,8,18,0.08); border-color: rgba(200,160,85,0.2); }
+.dir-card:hover::before { transform: scaleY(1); }
+.dir-card-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:rgba(200,160,85,0.15); line-height:1; margin-bottom:10px; }
+.dir-card h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:var(--violet); margin-bottom:8px; }
+.dir-card p { font-size:14px; font-weight:300; line-height:1.75; color:var(--muted); }
+#difference { background: var(--white); }
+.diff-intro { max-width: 600px; margin-bottom: 72px; }
+.diff-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 48px rgba(10,8,18,0.07); }
+.diff-card { background: var(--cream); padding: 46px 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+.diff-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.4s; }
+.diff-card:hover { background: var(--white); }
+.diff-card:hover::after { transform: scaleX(1); }
+.diff-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(200,160,85,0.1); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 24px; transition: transform 0.3s; }
+.diff-card:hover .diff-icon { transform: scale(1.1) rotate(-5deg); }
+.diff-card h3 { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:var(--violet); margin-bottom:12px; }
+.diff-card p { font-size:14px; font-weight:300; line-height:1.82; color:var(--muted); }
+.diff-tags { margin-top:20px; display:flex; flex-direction:column; gap:7px; }
+.diff-tag { font-size:12.5px; font-weight:400; color:var(--violet); display:flex; align-items:center; gap:10px; }
+.diff-tag::before { content:''; width:16px; height:1px; background:var(--gold); flex-shrink:0; }
+#safety { background: var(--plum); }
+.safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.shield-vis { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+.sh-ring { position: absolute; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; }
+.shr1 { width: 260px; height: 310px; border: 1px solid rgba(200,160,85,0.15); background: rgba(200,160,85,0.02); box-shadow: 0 0 60px rgba(200,160,85,0.06); }
+.shr2 { width: 190px; height: 230px; border: 1px solid rgba(200,160,85,0.2); background: rgba(200,160,85,0.04); animation: pulse 4s ease-in-out infinite; }
+.shr3 { width: 110px; height: 130px; background: rgba(200,160,85,0.08); border: 1px solid rgba(200,160,85,0.3); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.safety-text .eyebrow { color: rgba(200,160,85,0.65); }
+.safety-text .body { color: rgba(155,135,184,0.65); margin-top: 20px; }
+.verify-items { margin-top: 38px; display: flex; flex-direction: column; gap: 12px; }
+.verify-item { display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 18px 22px; transition: background 0.3s, transform 0.3s; }
+.verify-item:hover { background: rgba(255,255,255,0.08); transform: translateX(4px); }
+.vi-dot { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; background: rgba(200,160,85,0.12); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--gold); }
+.verify-item span { font-size: 14px; font-weight: 300; color: rgba(232,223,245,0.7); }
+.verify-guarantee { margin-top: 16px; padding: 16px 22px; background: rgba(200,160,85,0.08); border: 1px solid rgba(200,160,85,0.2); border-radius: 14px; font-size: 13px; font-weight: 400; color: var(--gold); display: flex; align-items: center; gap: 10px; }
+#commitment { background: var(--warm); }
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.cert-card-wrap { perspective: 1200px; }
+.cert-card { background: var(--white); border-radius: 26px; padding: 54px 46px; border: 1px solid rgba(200,160,85,0.22); box-shadow: 0 30px 80px rgba(10,8,18,0.1), 0 0 0 1px rgba(200,160,85,0.08); text-align: center; position: relative; overflow: hidden; transform-style: preserve-3d; transition: transform 0.5s ease; }
+.cert-card:hover { transform: rotateY(-5deg) rotateX(3deg) scale(1.02); }
+.cert-card-top-line { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--violet), var(--gold), var(--violet)); }
+.cert-bg-letter { position: absolute; bottom: -30px; right: -10px; font-family: 'Cormorant Garamond', serif; font-size: 180px; font-weight: 600; line-height: 1; color: rgba(200,160,85,0.04); pointer-events: none; user-select: none; }
+.cert-badge-icon { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 26px; background: linear-gradient(135deg, rgba(200,160,85,0.18), rgba(200,160,85,0.06)); border: 1px solid rgba(200,160,85,0.3); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.cert-card h3 { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--violet); margin-bottom:6px; }
+.cert-subtitle { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:block; }
+.cert-card .body { color: var(--muted); font-size: 14px; }
+.cert-badges { margin-top: 28px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.cert-badge-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet); border: 1px solid rgba(38,21,64,0.15); padding: 7px 16px; border-radius: 40px; transition: all 0.3s; }
+.cert-badge-tag:hover { background: var(--violet); color: var(--blush); }
+.cert-text { padding-top: 6px; }
+.cert-text .body { margin-top: 20px; }
+.cert-points { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+.cert-point { display: flex; gap: 16px; align-items: flex-start; }
+.cp-bullet { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 8px rgba(200,160,85,0.4); }
+.cert-point p { font-size: 15px; font-weight: 300; line-height: 1.75; color: var(--muted); }
+#purpose { background: var(--deep); padding: 130px 72px; text-align: center; position: relative; overflow: hidden; }
+#purpose::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,160,85,0.06) 0%, transparent 70%); }
+#purpose .eyebrow { color: rgba(200,160,85,0.55); }
+#purpose .heading { max-width: 700px; margin: 14px auto 0; }
+.journey-steps { margin-top: 72px; display: flex; align-items: flex-start; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+.steps-line { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); width: calc(100% - 240px); height: 1px; background: linear-gradient(90deg, transparent, rgba(200,160,85,0.25), rgba(200,160,85,0.5), rgba(200,160,85,0.25), transparent); pointer-events: none; }
+.j-step { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: 1; min-width: 120px; max-width: 160px; position: relative; z-index: 1; }
+.j-step-circle { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,160,85,0.2); display: flex; align-items: center; justify-content: center; font-size: 26px; transition: all 0.35s; box-shadow: 0 4px 20px rgba(10,8,18,0.3); }
+.j-step:hover .j-step-circle { background: rgba(200,160,85,0.12); border-color: rgba(200,160,85,0.6); transform: scale(1.1); box-shadow: 0 8px 30px rgba(200,160,85,0.25); }
+.j-step-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(155,135,184,0.5); transition: color 0.3s; }
+.j-step:hover .j-step-label { color: var(--gold); }
+.j-arrow { font-size: 20px; color: rgba(200,160,85,0.2); padding: 0 4px; padding-bottom: 30px; align-self: center; }
+.purpose-note { position: relative; z-index: 1; margin-top: 64px; max-width: 500px; margin-left: auto; margin-right: auto; font-size: 15px; font-weight: 300; line-height: 1.9; color: rgba(155,135,184,0.45); }
+#journey { background: var(--cream); }
+.journey-intro { text-align: center; max-width: 560px; margin: 0 auto 80px; }
+.journey-intro .body { margin-top: 18px; }
+.journey-flow { display: flex; gap: 2px; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 48px rgba(10,8,18,0.07); }
+.jf-step { flex: 1; background: var(--white); padding: 40px 28px; text-align: center; border: 1px solid rgba(155,135,184,0.1); position: relative; overflow: hidden; transition: background 0.3s, transform 0.3s; }
+.jf-step::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s; }
+.jf-step:hover { background: var(--cream); transform: translateY(-4px); }
+.jf-step:hover::before { transform: scaleX(1); }
+.jf-num { width: 60px; height: 60px; border-radius: 50%; background: var(--cream); border: 1px solid rgba(200,160,85,0.25); display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 20px; transition: all 0.35s; }
+.jf-step:hover .jf-num { background: var(--gold); border-color: var(--gold); transform: scale(1.1); }
+.jf-step h4 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:var(--violet); margin-bottom:10px; }
+.jf-step p { font-size:13px; font-weight:300; line-height:1.75; color:var(--muted); }
+#movement { background: var(--violet); }
+.movement-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; }
+.movement-left .eyebrow { color: rgba(200,160,85,0.65); }
+.movement-left .body { color: rgba(155,135,184,0.65); margin-top: 18px; }
+.mv-values { margin-top: 46px; display: flex; flex-direction: column; gap: 14px; }
+.mv-item { display: flex; align-items: center; gap: 18px; padding: 18px 22px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; transition: all 0.3s; }
+.mv-item:hover { background: rgba(255,255,255,0.08); transform: translateX(8px); }
+.mv-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(200,160,85,0.12); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.mv-item p { font-size: 14px; font-weight: 300; color: rgba(232,223,245,0.72); }
+.movement-quote { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 50px 44px; position: relative; overflow: hidden; }
+.movement-quote::before { content: '\201C'; position: absolute; top: -20px; left: 24px; font-family: 'Cormorant Garamond', serif; font-size: 160px; color: rgba(200,160,85,0.06); line-height: 1; pointer-events: none; }
+.movement-quote blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 2.2vw, 28px); font-weight: 300; font-style: italic; color: var(--blush); line-height: 1.5; border: none; margin-bottom: 28px; position: relative; z-index: 1; }
+.movement-quote cite { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+#status { background: var(--cream); }
+.status-intro { text-align: center; max-width: 620px; margin: 0 auto; }
+.status-intro .body { margin-top: 18px; }
+.status-grid { margin-top: 70px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 48px rgba(10,8,18,0.07); }
+.status-item { background: var(--white); padding: 40px 28px; text-align: center; border: 1px solid rgba(155,135,184,0.1); transition: background 0.3s; position: relative; overflow: hidden; }
+.status-item::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.si-done::after { background: var(--success); }
+.si-prog::after { background: var(--gold); }
+.si-wait::after { background: rgba(155,135,184,0.25); }
+.si-soon::after { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+.si-dot { width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 20px; }
+.si-done .si-dot { background: var(--success); box-shadow: 0 0 14px rgba(109,191,138,0.45); }
+.si-prog .si-dot { background: var(--gold); box-shadow: 0 0 14px rgba(200,160,85,0.45); animation: pulseD 2s infinite; }
+.si-wait .si-dot { background: rgba(155,135,184,0.3); }
+.si-soon .si-dot { background: var(--gold2); box-shadow: 0 0 14px rgba(228,190,122,0.35); }
+.status-item h4 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:var(--violet); margin-bottom:8px; }
+.si-badge { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.si-done .si-badge { color: var(--success); }
+.si-prog .si-badge { color: var(--gold); }
+.si-wait .si-badge { color: var(--muted); }
+.si-soon .si-badge { color: var(--violet); }
+#waitlist { background: var(--plum); padding: 130px 0; }
+.waitlist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.wl-left .eyebrow { color: rgba(200,160,85,0.65); }
+.wl-left .heading { color: var(--blush); margin-top: 4px; }
+.wl-left .body { color: rgba(155,135,184,0.6); margin-top: 20px; }
+.wl-trust { margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
+.wl-trust-item { display: flex; align-items: center; gap: 14px; }
+.wt-icon { font-size: 18px; }
+.wl-trust-item span { font-size: 14px; font-weight: 300; color: rgba(155,135,184,0.55); }
+.wl-form-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 52px 46px; position: relative; overflow: hidden; }
+.wl-form-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(200,160,85,0.65); margin-bottom: 10px; }
+.form-group input, .form-group select { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px 20px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 300; color: var(--blush); outline: none; transition: all 0.3s; appearance: none; }
+.form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a055' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; padding-right: 44px; }
+.form-group select option { background: var(--plum); color: var(--blush); }
+.form-group input::placeholder { color: rgba(155,135,184,0.35); }
+.form-group input:focus, .form-group select:focus { border-color: rgba(200,160,85,0.5); background: rgba(255,255,255,0.08); box-shadow: 0 0 0 4px rgba(200,160,85,0.07); }
+.form-group input.error { border-color: rgba(239,100,100,0.6); }
+.form-group input.valid { border-color: rgba(109,191,138,0.6); }
+.field-msg { font-size: 12px; margin-top: 6px; display: none; }
+.field-msg.show { display: block; }
+.field-msg.err { color: rgba(239,100,100,0.8); }
+.field-msg.ok  { color: rgba(109,191,138,0.8); }
+.btn-submit { width: 100%; margin-top: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep); background: var(--gold); border: none; border-radius: 12px; padding: 17px; box-shadow: 0 8px 32px rgba(200,160,85,0.35); transition: all 0.3s; position: relative; overflow: hidden; }
+.btn-submit::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.15); transform: translateX(-100%); transition: transform 0.4s; }
+.btn-submit:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(200,160,85,0.45); }
+.btn-submit:hover::after { transform: translateX(100%); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed !important; transform: none; }
+.btn-submit.loading::before { content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(10,8,18,0.2); border-top-color: var(--deep); animation: spin 0.7s linear infinite; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.btn-submit.loading span { opacity: 0; }
+.form-note { margin-top: 18px; text-align: center; font-size: 12px; font-weight: 300; color: rgba(155,135,184,0.3); line-height: 1.7; }
+.wl-success { display: none; text-align: center; padding: 30px 10px; }
+.wl-success .success-icon { font-size: 52px; margin-bottom: 20px; animation: successBounce 0.6s ease; }
+.wl-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; font-style: italic; color: var(--gold); margin-bottom: 14px; }
+.wl-success p { font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(155,135,184,0.6); }
+footer { background: var(--deep); border-top: 1px solid rgba(155,135,184,0.08); }
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 60px; padding: 72px 72px 60px; max-width: 1100px; margin: 0 auto; }
+.footer-brand .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--blush); letter-spacing: 0.04em; margin-bottom: 18px; display: block; }
+.footer-brand .f-logo span { color: var(--gold); }
+.footer-brand p { font-size: 14px; font-weight: 300; line-height: 1.85; color: rgba(155,135,184,0.45); }
+.footer-col h5 { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(200,160,85,0.55); margin-bottom: 22px; }
+.footer-col a { display: block; font-size: 14px; font-weight: 300; color: rgba(155,135,184,0.5); margin-bottom: 12px; transition: color 0.3s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(155,135,184,0.08); padding: 24px 72px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 12px; font-weight: 300; color: rgba(155,135,184,0.3); }
+#back-top { position: fixed; bottom: 36px; right: 36px; z-index: 300; width: 48px; height: 48px; border-radius: 50%; background: var(--gold); border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(200,160,85,0.4); opacity: 0; pointer-events: none; transform: translateY(12px); transition: all 0.4s; }
+#back-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+#back-top:hover { background: var(--gold2); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(200,160,85,0.55); }
+#back-top svg { width: 18px; height: 18px; }
+.sr,.sr-l,.sr-r { opacity: 1; transform: none; transition: opacity 0.75s ease, transform 0.75s ease; }
+.sr.in,.sr-l.in,.sr-r.in { opacity: 1; transform: none; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+@keyframes spinRing { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.6; transform:scale(.96); } }
+@keyframes pulseD { 0%,100% { box-shadow: 0 0 14px rgba(200,160,85,0.45); } 50% { box-shadow: 0 0 24px rgba(200,160,85,0.7); } }
+@keyframes scrollBounce { 0%,100% { opacity:.5; transform:scaleY(1); } 50% { opacity:1; transform:scaleY(1.15); } }
+@keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes successBounce { 0% { transform:scale(0) rotate(-10deg); } 70% { transform:scale(1.15) rotate(3deg); } 100% { transform:scale(1) rotate(0deg); } }
+@media (max-width: 1024px) {
+  .container { padding: 0 40px; }
+  .dir-grid, .safety-grid, .cert-grid, .movement-grid, .waitlist-grid { grid-template-columns: 1fr; gap: 56px; }
+  .diff-grid, .journey-flow { grid-template-columns: 1fr; }
+  .journey-flow { flex-direction: column; }
+  .status-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  #navbar { padding: 18px 24px; }
+  #navbar.solid { padding: 14px 24px; }
+  .nb-links, .nb-btn { display: none; }
+  .hamburger { display: flex; }
+  #mobile-menu .mm-close { right: 24px; }
+  .container { padding: 0 24px; }
+  .section { padding: 80px 0; }
+  #purpose { padding: 80px 24px; }
+  #waitlist { padding: 80px 0; }
+  .hero-h1 { font-size: clamp(38px, 10vw, 58px); }
+  .diff-grid { flex-direction: column; }
+  .status-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; padding: 48px 24px 40px; }
+  .footer-bottom { padding: 20px 24px; }
+  .journey-steps { flex-direction: column; align-items: center; }
+  .steps-line { display: none; }
+  .j-arrow { transform: rotate(90deg); padding: 0; }
+  .wl-form-box { padding: 36px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mm-close" id="mm-close" aria-label="Close menu">✕</button>
+  <a href="#direction" class="mm-link">Philosophy</a>
+  <a href="#difference" class="mm-link">Features</a>
+  <a href="#safety" class="mm-link">Safety</a>
+  <a href="#commitment" class="mm-link">Commitment</a>
+  <a href="#journey" class="mm-link">Journey</a>
+  <a href="#status" class="mm-link">Status</a>
+  <a href="#waitlist" class="mm-link" style="color:var(--gold)">Join Waiting List</a>
+</div>
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nb-logo" aria-label="Heartely Home">H<span>♡</span>artely</a>
+  <div class="nb-links">
+    <a href="#direction">Philosophy</a>
+    <a href="#difference">Features</a>
+    <a href="#safety">Safety</a>
+    <a href="#commitment">Commitment</a>
+    <a href="#journey">Journey</a>
+    <a href="#status">Status</a>
+  </div>
+  <button class="nb-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join Waiting List</button>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="home">
+  <div id="hero">
+    <div class="hero-glow"></div>
+    <canvas id="hero-canvas"></canvas>
+    <div class="orbit o1"></div>
+    <div class="orbit o2"></div>
+    <div class="orbit o3"></div>
+    <div class="hero-eyebrow">Trust-First Relationship Platform</div>
+    <h1 class="hero-h1">People are not profiles.<br><span class="line2">Relationships are <em>not products.</em></span></h1>
+    <p class="hero-desc">Heartely is building a trust-first relationship platform where connections grow through intention, respect, and emotional understanding.</p>
+    <div class="hero-tags">
+      <span>Not designed for endless scrolling.</span>
+      <span>Not built for quick matches.</span>
+      <span>Built for real connections that last.</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">
+        Join the Waiting List
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('direction').scrollIntoView({behavior:'smooth'})">Learn Our Philosophy</button>
+    </div>
+    <div class="hero-scroll-cue"><span>Scroll</span><div class="scroll-bar"></div></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">People Are Not Profiles</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Trust Before Attraction</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Intent Before Interaction</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Connections With Meaning</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Respect Over Popularity</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Real People. Real Connections.</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">People Are Not Profiles</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Trust Before Attraction</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Intent Before Interaction</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Connections With Meaning</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Respect Over Popularity</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Real People. Real Connections.</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section id="direction" class="section">
+  <div class="container">
+    <div class="dir-grid">
+      <div class="sr-l">
+        <span class="eyebrow">A New Direction</span>
+        <h2 class="heading">Most platforms help you meet people.<br><em>Heartely helps you understand them.</em></h2>
+        <p class="body" style="margin-top:22px">Modern platforms made meeting easier — but meaningful relationships harder.</p>
+        <p class="body">Heartely is being built to bring back something simple.</p>
+        <div class="pillar-list" style="margin-top:36px">
+          <div class="pillar-item"><h4>Trust before attraction.</h4><p>Know who someone truly is before you decide how you feel about them.</p></div>
+          <div class="pillar-item"><h4>Intent before interaction.</h4><p>Every connection starts with clarity about what both people are looking for.</p></div>
+          <div class="pillar-item"><h4>Right over fast.</h4><p>This is not about finding someone fast. It is about finding someone right.</p></div>
+        </div>
+      </div>
+      <div class="dir-cards sr-r">
+        <div class="dir-card"><div class="dir-card-num">01</div><h3>Understanding First</h3><p>Connections on Heartely begin with who you are — your values, your intentions, your direction in life.</p></div>
+        <div class="dir-card"><div class="dir-card-num">02</div><h3>Clarity Always</h3><p>No ambiguous conversations that go nowhere. Heartely is designed so both people understand what they are building.</p></div>
+        <div class="dir-card"><div class="dir-card-num">03</div><h3>Growth Together</h3><p>Relationships deepen through honest communication — not through how quickly they started.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="difference" class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="diff-intro sr">
+      <span class="eyebrow">The Heartely Difference</span>
+      <h2 class="heading">Designed for <em>meaningful connection.</em></h2>
+      <p class="body" style="margin-top:18px">Instead of endless profiles, Heartely introduces structured and intentional connection built around what truly matters.</p>
+    </div>
+    <div class="diff-grid sr">
+      <div class="diff-card"><div class="diff-icon">🎯</div><h3>Intent-Based Profiles</h3><p>People share what truly matters — not just appearance.</p><div class="diff-tags"><div class="diff-tag">Relationship goals</div><div class="diff-tag">Life direction</div><div class="diff-tag">Values &amp; priorities</div></div></div>
+      <div class="diff-card"><div class="diff-icon">🛡️</div><h3>Trust &amp; Respect System</h3><p>Heartely evaluates behavior, not popularity. Trust is private and intelligent.</p><div class="diff-tags"><div class="diff-tag">Honest communication</div><div class="diff-tag">Consistent behavior</div><div class="diff-tag">Respectful closure</div></div></div>
+      <div class="diff-card"><div class="diff-icon">🌱</div><h3>Limited Connections</h3><p>Fewer connections allow deeper understanding. Meaningful relationships need focus.</p><div class="diff-tags"><div class="diff-tag">Focus over volume</div><div class="diff-tag">Depth over speed</div><div class="diff-tag">Meaning over matching</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="section">
+  <div class="container">
+    <div class="safety-grid">
+      <div class="shield-vis sr-l">
+        <div class="sh-ring shr1"></div>
+        <div class="sh-ring shr2"></div>
+        <div class="sh-ring shr3">🔒</div>
+      </div>
+      <div class="safety-text sr-r">
+        <span class="eyebrow">Real Safety &amp; Verification</span>
+        <h2 class="heading on-dark">Trust Requires <em>Protection.</em></h2>
+        <p class="body">Heartely takes verification seriously. Every user goes through identity and authenticity checks.</p>
+        <div class="verify-items">
+          <div class="verify-item"><div class="vi-dot">✓</div><span>Selfie verification — you are who you say you are</span></div>
+          <div class="verify-item"><div class="vi-dot">✓</div><span>Identity confirmation — only real people allowed</span></div>
+          <div class="verify-item"><div class="vi-dot">✓</div><span>Real-person checks — zero bots, zero fake profiles</span></div>
+        </div>
+        <div class="verify-guarantee"><span>✦</span><span>Users will always know they are interacting with a real person</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commitment" class="section" style="background:var(--warm)">
+  <div class="container">
+    <div class="cert-grid">
+      <div class="cert-card-wrap sr-l">
+        <div class="cert-card">
+          <div class="cert-card-top-line"></div>
+          <div class="cert-bg-letter">H</div>
+          <div class="cert-badge-icon">🤝</div>
+          <h3>Relationship Certificate</h3>
+          <span class="cert-subtitle">Heartely · Private Commitment</span>
+          <p class="body">A meaningful recognition of mutual commitment. Private, optional, and deeply respectful.</p>
+          <div class="cert-badges"><span class="cert-badge-tag">Private</span><span class="cert-badge-tag">Meaningful</span><span class="cert-badge-tag">Optional</span><span class="cert-badge-tag">Respectful</span></div>
+        </div>
+      </div>
+      <div class="cert-text sr-r">
+        <span class="eyebrow">Commitment That Means Something</span>
+        <h2 class="heading">When two people choose each <em>other.</em></h2>
+        <p class="body" style="margin-top:20px">When two people decide to commit, Heartely allows them to activate a Relationship Certificate.</p>
+        <div class="cert-points">
+          <div class="cert-point"><div class="cp-bullet"></div><p>Mutual commitment — both people actively recognize their shared decision</p></div>
+          <div class="cert-point"><div class="cp-bullet"></div><p>Clear intention — a shared beginning, not an ambiguous situation</p></div>
+          <div class="cert-point"><div class="cp-bullet"></div><p>Trust between two people — private, never displayed publicly</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="purpose">
+  <span class="eyebrow sr">Our Purpose</span>
+  <h2 class="heading on-dark sr" style="max-width:700px; margin:14px auto 0; text-align:center">Designed so people can leave —<br><em>together.</em></h2>
+  <div class="journey-steps sr">
+    <div class="steps-line"></div>
+    <div class="j-step"><div class="j-step-circle">👋</div><span class="j-step-label">Connect</span></div>
+    <div class="j-arrow">→</div>
+    <div class="j-step"><div class="j-step-circle">💬</div><span class="j-step-label">Understand</span></div>
+    <div class="j-arrow">→</div>
+    <div class="j-step"><div class="j-step-circle">🛡️</div><span class="j-step-label">Trust</span></div>
+    <div class="j-arrow">→</div>
+    <div class="j-step"><div class="j-step-circle">🤝</div><span class="j-step-label">Commit</span></div>
+    <div class="j-arrow">→</div>
+    <div class="j-step"><div class="j-step-circle">🌿</div><span class="j-step-label">Together</span></div>
+  </div>
+  <p class="purpose-note sr">Heartely is not designed to keep people scrolling forever.<br>It is designed to help people move forward.</p>
+</section>
+
+<section id="journey" class="section" style="background:var(--cream)">
+  <div class="container">
+    <div class="journey-intro sr">
+      <span class="eyebrow">A Relationship Journey</span>
+      <h2 class="heading">Connections should grow <em>naturally.</em></h2>
+      <p class="body">Heartely supports each stage of a genuine relationship — from the first spark of understanding to a lifelong partnership.</p>
+    </div>
+    <div class="journey-flow sr">
+      <div class="jf-step"><div class="jf-num">✦</div><h4>Connection</h4><p>Two people discover aligned values and genuine mutual interest</p></div>
+      <div class="jf-step"><div class="jf-num">💬</div><h4>Understanding</h4><p>Conversations deepen through honesty and emotional clarity</p></div>
+      <div class="jf-step"><div class="jf-num">🛡️</div><h4>Trust</h4><p>Consistency and respect build something genuinely real</p></div>
+      <div class="jf-step"><div class="jf-num">🤝</div><h4>Commitment</h4><p>A meaningful recognition of mutual intention and shared future</p></div>
+      <div class="jf-step"><div class="jf-num">🌿</div><h4>Future</h4><p>Together, they leave the platform and begin life's next chapter</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="movement" class="section">
+  <div class="container">
+    <div class="movement-grid">
+      <div class="movement-left sr-l">
+        <span class="eyebrow">Not a Dating App. A Movement.</span>
+        <h2 class="heading on-dark">Technology that makes relationships <em>healthier.</em></h2>
+        <p class="body">Heartely is not trying to change how people swipe. Heartely is trying to change how people connect.</p>
+        <div class="mv-values">
+          <div class="mv-item"><div class="mv-icon">❤️</div><p>Relationships deserve genuine respect and honest intention</p></div>
+          <div class="mv-item"><div class="mv-icon">🌱</div><p>Growth and depth matter more than speed or volume</p></div>
+          <div class="mv-item"><div class="mv-icon">✦</div><p>This is not just a platform — it is a new way of connecting</p></div>
+        </div>
+      </div>
+      <div class="movement-quote sr-r">
+        <blockquote>"Most platforms treat people like options. Heartely treats people like individuals."</blockquote>
+        <cite>— The Heartely Philosophy</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="section" style="background:var(--cream)">
+  <div class="container">
+    <div class="status-intro sr">
+      <span class="eyebrow">Currently Building</span>
+      <h2 class="heading">Heartely is under <em>development.</em></h2>
+      <p class="body">Early members will help shape the platform.</p>
+    </div>
+    <div class="status-grid sr">
+      <div class="status-item si-done"><div class="si-dot"></div><h4>Backend</h4><span class="si-badge">✓ Complete</span></div>
+      <div class="status-item si-prog"><div class="si-dot"></div><h4>Frontend</h4><span class="si-badge">⟳ In Progress</span></div>
+      <div class="status-item si-wait"><div class="si-dot"></div><h4>Testing</h4><span class="si-badge">⏳ Upcoming</span></div>
+      <div class="status-item si-soon"><div class="si-dot"></div><h4>Launch</h4><span class="si-badge">✦ Coming Soon</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="container">
+    <div class="waitlist-grid">
+      <div class="wl-left sr-l">
+        <span class="eyebrow">Be Among the First Members</span>
+        <h2 class="heading">Join the<br><em>Waiting List.</em></h2>
+        <p class="body">Heartely will begin with a limited number of early users.</p>
+        <div class="wl-trust">
+          <div class="wl-trust-item"><span class="wt-icon">🔒</span><span>Your information is private and secure</span></div>
+          <div class="wl-trust-item"><span class="wt-icon">📬</span><span>We will only reach out when Heartely is ready</span></div>
+          <div class="wl-trust-item"><span class="wt-icon">🚫</span><span>No spam, ever. Unsubscribe anytime</span></div>
+          <div class="wl-trust-item"><span class="wt-icon">✦</span><span>Early members help shape the platform</span></div>
+        </div>
+      </div>
+      <div class="wl-form-box sr-r">
+        <form id="waitlist-form" novalidate>
+          <div class="form-group">
+            <label for="w-name">Your Name</label>
+            <input type="text" id="w-name" name="name" placeholder="Enter your full name" autocomplete="name"/>
+            <div class="field-msg" id="name-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="w-email">Email Address</label>
+            <input type="email" id="w-email" name="email" placeholder="Enter your email address" autocomplete="email"/>
+            <div class="field-msg" id="email-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="w-intent">What are you looking for?</label>
+            <select id="w-intent" name="intent">
+              <option value="" disabled selected>Select your intention</option>
+              <option value="serious">A serious, committed relationship</option>
+              <option value="meaningful">Meaningful connection and friendship</option>
+              <option value="explore">Exploring with intention</option>
+              <option value="unsure">Still figuring it out, but honestly</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn"><span>Join Waiting List</span></button>
+          <p class="form-note">By joining, you agree to receive a single notification when Heartely launches. Nothing else.</p>
+        </form>
+        <div class="wl-success" id="wl-success">
+          <div class="success-icon">🌿</div>
+          <h3>You're on the list.</h3>
+          <p>We'll reach out the moment Heartely is ready for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="f-logo">H<span>♡</span>artely</span>
+      <p>A trust-first relationship platform where connections grow through intention, respect, and emotional understanding.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <a href="#direction">Philosophy</a>
+      <a href="#difference">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#commitment">Commitment</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#movement">Our Mission</a>
+      <a href="#status">Build Status</a>
+      <a href="#journey">The Journey</a>
+    </div>
+    <div class="footer-col">
+      <h5>Join</h5>
+      <a href="#waitlist">Waiting List</a>
+      <a href="mailto:dudekulahaseena4321@gmail.com">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Heartely. All rights reserved. Built with intention.</p>
+    <p>People are not profiles. Relationships are not products.</p>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { nb.classList.toggle('solid', window.scrollY > 60); }, { passive: true });
+
+  const ham = document.getElementById('hamburger');
+  const mm  = document.getElementById('mobile-menu');
+  const mmc = document.getElementById('mm-close');
+  function openMenu(){  mm.classList.add('open'); ham.classList.add('open'); ham.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ mm.classList.remove('open'); ham.classList.remove('open'); ham.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  ham.addEventListener('click', () => mm.classList.contains('open') ? closeMenu() : openMenu());
+  mmc.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mm-link').forEach(a => a.addEventListener('click', closeMenu));
+  mm.addEventListener('click', e => { if(e.target === mm) closeMenu(); });
+
+  const canvas = document.getElementById('hero-canvas');
+  const ctx    = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas(){ canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  class Particle {
+    constructor(){ this.x=Math.random()*canvas.width; this.y=Math.random()*canvas.height; this.r=Math.random()*1.2+0.3; this.dx=(Math.random()-0.5)*0.25; this.dy=(Math.random()-0.5)*0.25; this.alpha=Math.random()*0.4+0.1; }
+    update(){ this.x+=this.dx; this.y+=this.dy; if(this.x<0||this.x>canvas.width)this.dx*=-1; if(this.y<0||this.y>canvas.height)this.dy*=-1; }
+    draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgba(200,160,85,${this.alpha})`; ctx.fill(); }
+  }
+  for(let i=0;i<90;i++) particles.push(new Particle());
+  function animParticles(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animParticles); }
+  animParticles();
+
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.sr, .sr-l, .sr-r').forEach((el,i) => { el.style.transitionDelay=(i%5)*0.08+'s'; revObs.observe(el); });
+
+  const btt = document.getElementById('back-top');
+  window.addEventListener('scroll', () => { btt.classList.toggle('show', window.scrollY > 500); }, { passive: true });
+
+  const form      = document.getElementById('waitlist-form');
+  const nameI     = document.getElementById('w-name');
+  const emailI    = document.getElementById('w-email');
+  const submitB   = document.getElementById('submit-btn');
+  const nameM     = document.getElementById('name-msg');
+  const emailM    = document.getElementById('email-msg');
+  const successDiv= document.getElementById('wl-success');
+
+  function showMsg(el,msg,type){ el.textContent=msg; el.className='field-msg show '+type; }
+  function clearMsg(el){ el.className='field-msg'; }
+
+  function validateName(){
+    const v=nameI.value.trim();
+    if(!v){ showMsg(nameM,'Please enter your name.','err'); nameI.className='error'; return false; }
+    if(v.length<2){ showMsg(nameM,'Name must be at least 2 characters.','err'); nameI.className='error'; return false; }
+    showMsg(nameM,'Looks good ✓','ok'); nameI.className='valid'; return true;
+  }
+  function validateEmail(){
+    const v=emailI.value.trim();
+    const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!v){ showMsg(emailM,'Please enter your email.','err'); emailI.className='error'; return false; }
+    if(!re.test(v)){ showMsg(emailM,'Please enter a valid email address.','err'); emailI.className='error'; return false; }
+    showMsg(emailM,'Looks good ✓','ok'); emailI.className='valid'; return true;
+  }
+
+  nameI.addEventListener('blur', validateName);
+  emailI.addEventListener('blur', validateEmail);
+  nameI.addEventListener('input', () => { if(nameI.classList.contains('error')){ clearMsg(nameM); nameI.className=''; } });
+  emailI.addEventListener('input', () => { if(emailI.classList.contains('error')){ clearMsg(emailM); emailI.className=''; } });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nOk = validateName();
+    const eOk = validateEmail();
+    if(!nOk || !eOk) return;
+
+    submitB.disabled = true;
+    submitB.classList.add('loading');
+
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydy6YXDc7SQZp7MweNvul2ukkTI4G3pBcEowPi9hh-w_tgaAJlqnb0YPjQ7XQNLfzZWQ/exec';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: nameI.value.trim(), email: emailI.value.trim() })
+    })
+    .then(() => {
+      submitB.classList.remove('loading');
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-10px)';
+      form.style.transition = 'all 0.4s ease';
+      setTimeout(() => {
+        form.style.display = 'none';
+        successDiv.style.display = 'block';
+        successDiv.style.animation = 'fadeUp 0.6s ease both';
+      }, 400);
+    })
+    .catch(() => {
+      submitB.disabled = false;
+      submitB.classList.remove('loading');
+      showMsg(emailM, 'Something went wrong. Please try again.', 'err');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if(id === '#') return;
+      const target = document.querySelector(id);
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
